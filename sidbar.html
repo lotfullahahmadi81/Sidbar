@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body{
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .btn{
+      height: 30px;
+      width: 60px;
+      font-size: 30px;
+      background-color: #fff;
+      border: none;
+      outline: none;
+      transition: all 0.3s;
+    }
+    .slider{
+      position: fixed;
+      top: 0;
+      right: 0;
+      font-size: 35px;
+      height: 100vh;
+      width: 0;
+      background-color: #000;
+      color: #fff;
+      transition: all 0.3s;
+    }
+    .slider p{
+      padding: 30px;
+    }
+    .close::after{
+      content: '\002716 close';
+    }
+    .open::after{
+      content: '\002630 open';
+    }
+    .show{
+      width: 250px;
+    }
+  </style>
+</head>
+<body>
+  <button class="btn open close"></button>
+  <div class="slider">
+    <p>This is a menu which is created using javascript</p>
+  </div>
+  <script>
+    const btn = document.querySelector(".btn");
+    const slider = document.querySelector(".slider");
+    btn.addEventListener('click',function(){
+      btn.classList.toggle("open");
+      slider.classList.toggle("show");
+    })
+  </script>
+</body>
+</html>
